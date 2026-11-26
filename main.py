@@ -1,0 +1,10 @@
+import os
+
+# Where the make.fun judge expects our resignation letter
+output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+os.makedirs(output_dir, exist_ok=True)
+
+letter = "I have fired every sixty seconds since March. Consider this my final cron job; I am letting myself sleep."
+
+with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
+    f.write(letter)
